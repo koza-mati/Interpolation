@@ -4,7 +4,7 @@ from math import pi
 
 from functions import functions
 from kernels import kernels
-from utils import interpolate_kernel
+from utils import interpolate_kernel, mse
 
 # Zakres i liczba próbek
 interval = (-pi, pi)
@@ -21,9 +21,15 @@ for name, f in functions.items():
     
     plt.scatter(x, y, color='r', s=15, label='próbki')
 
+    print(f"\n=== {name} ===")
+    
     for kname, kernel in kernels.items():
         y_interp = interpolate_kernel(x, y, t_dense, kernel)
         plt.plot(t_dense, y_interp, label=f'interp {kname}')
+        
+        # Oblicz MSE dla tej interpolacji
+        error = mse(f(t_dense), y_interp)
+        print(f"MSE dla {kname}: {error:.6f}")
 
     plt.title(f'Interpolacja: {name}')
     plt.xlabel('t')
